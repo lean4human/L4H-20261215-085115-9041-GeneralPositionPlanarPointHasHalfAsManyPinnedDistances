@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-085115-9041-GeneralPositionPlanarPointHasHalfAsManyPinnedDistances",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "bcf68b0d3e93e3c57b398dbd49370be974fbb576f9f34a7c8f4349dc0e9a0c27",
+      "source": {
+        "revision": "805447957ea24cb6fb8773b1fe287e4c2ae97980",
+        "path": "README.md",
+        "sha256": "a7a62a43b1a67a9ab3aecec685d1b59955a6a93ac054f057bdddcc103b5032d7",
+        "authors": [
+          "Endre Szemerédi"
+        ],
+        "locator": "Section 1, printed p. 101, the stronger assertion in equation (6). The pinned distance count is defined on printed p. 99.",
+        "prior_credit": "Szemerédi proposed the bound and proved a weaker one-third bound, recorded by Erdős. The eight-point counterexample is credited to Heiko Harborth in the literature. The Formal Conjectures Authors give a complete Lean disproof."
+      },
+      "reading": {
+        "en": {
+          "statement": "For $a\\in A$ let $D_A(a)=|\\{\\|x-a\\|_2:x\\in A,\\ x\\ne a\\}|$. Must there be some $a\\in A$ for which $D_A(a)\\ge \\lfloor n/2\\rfloor$?",
+          "title": "Szemerédi’s conjecture on distinct distances from one point in general position",
+          "value": "This fixes the positive pinned-distance assertion and the distinctness assumptions so that its failure can be verified against an explicit finite configuration."
+        },
+        "zh": {
+          "statement": "对 $a\\in A$，令 $D_A(a)=|\\{\\|x-a\\|_2:x\\in A,\\ x\\ne a\\}|$。是否总存在 $a\\in A$，使得 $D_A(a)\\ge \\lfloor n/2\\rfloor$？",
+          "title": "塞迈雷迪关于一般位置平面点集单点不同距离数的猜想",
+          "value": "固定单点距离的正向命题和互异点条件，可依据一个具体有限构型验证其否证。"
+        }
+      }
+    }
+  }
 }
