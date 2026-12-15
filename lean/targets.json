@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "bcf68b0d3e93e3c57b398dbd49370be974fbb576f9f34a7c8f4349dc0e9a0c27",
-      "source": {
-        "revision": "a6e007bbe60f1dff219dcfc0aaba7b3c77261924",
-        "path": "README.md",
-        "sha256": "04e5cb269f29259812444cdd60456b507c53f25d78a4faaaa10827a78e1a4165",
-        "authors": [
-          "Endre Szemerédi"
-        ],
-        "locator": "Section 1, printed p. 101, the stronger assertion in equation (6). The pinned distance count is defined on printed p. 99.",
-        "prior_credit": "Szemerédi proposed the bound and proved a weaker one-third bound, recorded by Erdős. The eight-point counterexample is credited to Heiko Harborth in the literature. The Formal Conjectures Authors give a complete Lean disproof."
-      },
       "reading": {
         "en": {
           "statement": "For $a\\in A$ let $D_A(a)=|\\{\\|x-a\\|_2:x\\in A,\\ x\\ne a\\}|$. Must there be some $a\\in A$ for which $D_A(a)\\ge \\lfloor n/2\\rfloor$?",
@@ -35,7 +23,43 @@
           "title": "塞迈雷迪关于一般位置平面点集单点不同距离数的猜想",
           "value": "固定单点距离的正向命题和互异点条件，可依据一个具体有限构型验证其否证。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "空集无可固定的中心，由非空条件排除。单点仅有自身零距，扣除后得零，恰达下界。两点的正距数为一，也恰达下界。奇数基数按自然数除法向下取整。",
+        "correspondence": {
+          "conclusion": "有限非空集合上的最大值达到下界，当且仅当集合内至少有一个点达到下界。Lean 的自然数除法给出向下取整。",
+          "correspondence": "译文把 d₂ 对应为到其他点的不同距离数。中心的成员条件使距离像恰好多一个值零，所以像基数扣一与译文完全等价。",
+          "definitions": "印刷第 99 页定义单点距离数，第 100 页以 j ≠ i 枚举距离。冻结目标用欧氏度量的像集基数扣掉自身的零距，得到同一计数。",
+          "hypotheses": "原刊第 99 页从互异点开始，第 101 页要求三点不共线。冻结稿双语列出非空有限点集和互异三点条件，Lean 逐项表达。",
+          "reviewer": "site-review-mauVGHK9Kr_i2xP7O8pQLMgZcXtOSjY6QUrnR8MKLyo",
+          "scope": "对应 E1082 第二问的正向全称命题。式（6）前的全体点对下界属于第一问，第 100 页和 E982 的凸多边形顶点条件界定另一范围。",
+          "source_statement": "原刊第 1 节印刷第 101 页式（6）断言，在无三点共线的平面点集中，原集各点的单点距离数之最大值至少为 ⌊n/2⌋。"
+        },
+        "dependencies": "冻结目标只导入 Mathlib。有限像、欧氏距离、共线、自然数除法和减法支撑对应。后续否证依赖锁定提交中的八点构造、无共线三点及距离计数引理。",
+        "domains": "A 在二维实欧氏空间的有限集合中取值，基数为正自然数。中心及三点条件中的变量均取自 A，距离为非负实数，计数为自然数。",
+        "evidence": {
+          "audit_sha256": "3513301d779459ec02eca4e0122c4c63a9a566ce2d81aae0a68065f3b0a9c4e1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ee06631712a2d7f5ce9c75977131c3708701f007334b24d9711f9b911f41d1c3"
+        },
+        "nonvacuity": "三角形满足三点条件。Harborth 的八点集也满足全部前提，而每个中心只有三种正距离，说明存在量词和下界可以在符合前提的集合上被否证。",
+        "preparer": "site-publication-a6e007bbe60f1dff219dcfc0aaba7b3c77261924",
+        "reviewer": "site-review-mauVGHK9Kr_i2xP7O8pQLMgZcXtOSjY6QUrnR8MKLyo",
+        "source_sha256": "04e5cb269f29259812444cdd60456b507c53f25d78a4faaaa10827a78e1a4165",
+        "target_digest": "bcf68b0d3e93e3c57b398dbd49370be974fbb576f9f34a7c8f4349dc0e9a0c27"
+      },
+      "source": {
+        "authors": [
+          "Endre Szemerédi"
+        ],
+        "locator": "Section 1, printed p. 101, the stronger assertion in equation (6). The pinned distance count is defined on printed p. 99.",
+        "path": "README.md",
+        "prior_credit": "Szemerédi proposed the bound and proved a weaker one-third bound, recorded by Erdős. The eight-point counterexample is credited to Heiko Harborth in the literature. The Formal Conjectures Authors give a complete Lean disproof.",
+        "revision": "a6e007bbe60f1dff219dcfc0aaba7b3c77261924",
+        "sha256": "04e5cb269f29259812444cdd60456b507c53f25d78a4faaaa10827a78e1a4165"
+      },
+      "state": "ready",
+      "target_digest": "bcf68b0d3e93e3c57b398dbd49370be974fbb576f9f34a7c8f4349dc0e9a0c27"
     }
   }
 }
