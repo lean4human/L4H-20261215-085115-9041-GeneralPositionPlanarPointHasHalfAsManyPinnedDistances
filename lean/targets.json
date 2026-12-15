@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "bcf68b0d3e93e3c57b398dbd49370be974fbb576f9f34a7c8f4349dc0e9a0c27",
       "source": {
-        "revision": "805447957ea24cb6fb8773b1fe287e4c2ae97980",
+        "revision": "a6e007bbe60f1dff219dcfc0aaba7b3c77261924",
         "path": "README.md",
-        "sha256": "a7a62a43b1a67a9ab3aecec685d1b59955a6a93ac054f057bdddcc103b5032d7",
+        "sha256": "04e5cb269f29259812444cdd60456b507c53f25d78a4faaaa10827a78e1a4165",
         "authors": [
           "Endre Szemerédi"
         ],
