@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "空点集由非空条件排除。单点集合在量化范围内，且其唯一元素可以作为中心，扣掉零距后与半数下界同为零。",
+      "clause": "finite_nonempty_planar_set",
+      "conclusion": "目标覆盖任意正基数的有限平面点集。给定这样的点集并满足三点条件后，要在同一个点集中找到合格中心。",
+      "definitions": "Finset 表示有限集合并自动消除重复元素。EuclideanSpace ℝ (Fin 2) 给出二维实欧氏空间，A.card 给出点数。",
+      "dependencies": "冻结稿使用 Mathlib 的 EuclideanSpace、Finset、Finset.Nonempty 与自然数基数。原刊编号与有限集合之间只需对应其互异元素。",
+      "hypotheses": "A.Nonempty 等价于 A.card 至少为一。原刊按互异的 x₁ 到 xₙ 编号，式（6）的最大值要求至少有一个下标。",
+      "nonvacuity": "单点、两互异点和任一非退化三角形都给出满足定义域与三点条件的实例，八点构造也满足这些条件。",
+      "quantifiers": "先对二维欧氏空间的任意有限点集作全称量化，然后要求该点集非空，再进入对三点和中心的量化。",
+      "scope_and_credit": "有限点集与欧氏空间的背景来自 Erdős 1975 年原刊第 99 页，Szemerédi 的猜想在第 101 页给出。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一点和两点的集合无法选出三个互异成员，三点条件自动满足。恰有三点时，条件等价于唯一无序三点组不共线。",
+      "clause": "distinct_noncollinear_triples",
+      "conclusion": "所有由三个不同成员组成的三点集都不共线，精确表达原刊第 101 页的 no three of them on a line。",
+      "definitions": "Collinear ℝ 在实欧氏平面表示三点落在同一仿射直线上。三点集合中的次序不改变该几何关系。",
+      "dependencies": "固定上游的 NonTrilinear 展开为 Set.Triplewise 上的非共线谓词，随后得到与冻结目标同序的成员条件及三个不等式。",
+      "hypotheses": "成员条件把三点限定在原集，三个不等式分别排除每一对重合。双语题稿都明确要求这三个点互异。",
+      "nonvacuity": "非退化三角形的三个点使条件可以实际检验。八点见证的全部 56 个无序三点组也均有非零行列式。",
+      "quantifiers": "三个变量各自在 A 内任取，只有三个不等式都成立时才要求该三点集合不共线。",
+      "scope_and_credit": "第 101 页式（6）采用无三点共线的条件。E982 对应第 100 页的凸多边形顶点命题，另有顶点必须为极点的限制。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单点的像集是仅含零的集合，减一得到零，且不会发生自然数减法截断导致的差异。重复正距只在像集占一个元素。",
+      "clause": "pinned_positive_distance_count",
+      "conclusion": "像集的基数等于不同正距离数加一。自然数扣一正好返回原刊 d₂ 和两个语言题面定义的距离计数。",
+      "definitions": "Finset.image 消除相同的距离值。由度量公理，像集中的零来自中心自身且只占一个元素，其余值都是正距离。",
+      "dependencies": "等价依赖 Finset.image 的去重语义、dist_self 与零距判等。所引 0aca4d7 版本的 distinctDistancesFrom 也包含自身零距。",
+      "hypotheses": "外层存在量词给出 a ∈ A，保证零进入像集。度量的零距等价于两点相等，因此其他成员不会产生零。",
+      "nonvacuity": "正三角形从每个顶点到两个其他顶点的距离相同，正距计数为一。对八点构造，每个中心有三种正距和一种零距。",
+      "quantifiers": "对每一个选中的原集中心 a，在所有原集成员 x 上取距离的像。题稿以 x ≠ a 直接限定正距的来源。",
+      "scope_and_credit": "原刊第 99 页定义单点计数，第 100 页枚举时用 j ≠ i。冻结稿和固定的 0aca4d7 否证均通过扣一表达排除自距。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "奇数集合的下界向下取整，例如三个点的下界为一。八点时下界为四，每个中心的三种正距均达不到。",
+      "clause": "existential_floor_half_bound",
+      "conclusion": "Lean 断言正向不等式，左侧是半数下界，右侧是中心对应的正距计数。最大值达标等价于存在原集内的达标中心。",
+      "definitions": "A.card 是自然数点数，除以二得到向下取整。原刊最大值的下标只遍历原集的有限非空编号。",
+      "dependencies": "原刊式（6）的最大值到存在式只用有限非空性。固定否证用 cex_card、cex_nontrilinear 和 cex_distances 排除每个中心。",
+      "hypotheses": "非空有限性保证单点计数的最大值可以达到。无三点共线决定适用的点集，存在式中的成员条件固定中心范围。",
+      "nonvacuity": "单点和两点都能达到各自下界。Harborth 构造使任何候选中心都失败，因而否证整个正向全称命题。",
+      "quantifiers": "对每个满足前提的 A，存在一个属于 A 的 a，使它的不同正距离数达到下界。中心可以随点集变化。",
+      "scope_and_credit": "半数单点下界归功于 Szemerédi，由 Erdős 记载。Harborth 的八点构造和 Formal Conjectures 的形式化否证属于后续成果。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ee06631712a2d7f5ce9c75977131c3708701f007334b24d9711f9b911f41d1c3",
+  "repository": "lean4human/L4H-20261215-085115-9041-GeneralPositionPlanarPointHasHalfAsManyPinnedDistances",
+  "reviewer_operation": "site-review-mauVGHK9Kr_i2xP7O8pQLMgZcXtOSjY6QUrnR8MKLyo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊第 99 页给出互异点背景及单点距离计数，第 100 页展开时明确取 j ≠ i。第 101 页式（6）在没有三点同线的假设下对原集各点取最大值，并给出下取整的半数下界。冻结目标以有限非空、两两互异三点和原集中心覆盖这些条件。每个中心的像集含且只多一个零距，扣一得到原计数，故最大值断言等价于所登记的存在式。原刊紧随式（6）给出的是三分之一下界，后续八点否证由另一个固定出处支持。",
+  "source_digest": "04e5cb269f29259812444cdd60456b507c53f25d78a4faaaa10827a78e1a4165",
+  "target_id": "proposition"
+}

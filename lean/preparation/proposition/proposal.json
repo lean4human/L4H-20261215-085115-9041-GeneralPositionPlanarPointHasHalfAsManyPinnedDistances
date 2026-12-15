@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$A$ is a finite set of distinct points in the Euclidean plane $\\mathbb{R}^2$. No three distinct points of $A$ lie on one line. Write $n=|A|$. Assume $n\\ge 1$.",
+      "id": "finite_nonempty_planar_set",
+      "lean_fragment": "let Plane := EuclideanSpace ℝ (Fin 2)\n  ∀ A : Finset Plane, A.Nonempty →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "No three distinct points of $A$ lie on one line.",
+      "id": "distinct_noncollinear_triples",
+      "lean_fragment": "(∀ x ∈ A, ∀ y ∈ A, ∀ z ∈ A,\n      x ≠ y → y ≠ z → x ≠ z → ¬ Collinear ℝ ({x, y, z} : Set Plane))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $a\\in A$ let $D_A(a)=|\\{\\|x-a\\|_2:x\\in A,\\ x\\ne a\\}|$.",
+      "id": "pinned_positive_distance_count",
+      "lean_fragment": "(A.image fun x => dist x a).card - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there be some $a\\in A$ for which $D_A(a)\\ge \\lfloor n/2\\rfloor$?",
+      "id": "existential_floor_half_bound",
+      "lean_fragment": "∃ a ∈ A, A.card / 2 ≤ (A.image fun x => dist x a).card - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a6e007bbe60f1dff219dcfc0aaba7b3c77261924",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the conjecture for finite planar point sets and counts distinct distances from a member of the set to its other members. It gives the counterexample an exact proposition to refute.",
+      "credit": "Endre Szemerédi proposed the half-size bound and proved a weaker one-third bound, as recorded by Paul Erdős. Erdős and Fishburn credit the eight-point counterexample to Heiko Harborth, as reported in the Erdős Problems index. The Formal Conjectures Authors formalized the disproof.",
+      "motivation": "A restriction on collinearity invites a sharper question than counting distances across all pairs. How many different distances can one point of the set see?",
+      "statement": "For $a\\in A$ let $D_A(a)=|\\{\\|x-a\\|_2:x\\in A,\\ x\\ne a\\}|$. Must there be some $a\\in A$ for which $D_A(a)\\ge \\lfloor n/2\\rfloor$?",
+      "title": "Szemerédi’s conjecture on distinct distances from one point in general position"
+    },
+    "zh": {
+      "contribution": "冻结目标写出了有限平面点集的正向猜想，并明确中心属于原集、计数只取到其他点的不同距离。这样可以用同一个命题精确核对八点反例的否证范围。",
+      "credit": "恩德雷·塞迈雷迪提出半数下界并证明了较弱的三分之一下界，保罗·埃尔德什将其记入原刊。据埃尔德什问题集，埃尔德什与菲什伯恩将八点反例归功于海科·哈尔博特。Formal Conjectures 作者团队给出了形式化否证。",
+      "motivation": "限制共线后，可以进一步问原集内的一个点到其余点能产生多少种距离。这个问题把全体点对的距离计数集中到一个中心。",
+      "statement": "对 $a\\in A$，令 $D_A(a)=|\\{\\|x-a\\|_2:x\\in A,\\ x\\ne a\\}|$。是否总存在 $a\\in A$，使得 $D_A(a)\\ge \\lfloor n/2\\rfloor$？",
+      "title": "塞迈雷迪关于一般位置平面点集单点不同距离数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-085115-9041-GeneralPositionPlanarPointHasHalfAsManyPinnedDistances",
+  "review_scope": {
+    "boundary_cases": "空集无可固定的中心，由非空条件排除。单点仅有自身零距，扣除后得零，恰达下界。两点的正距数为一，也恰达下界。奇数基数按自然数除法向下取整。",
+    "correspondence": {
+      "conclusion": "有限非空集合上的最大值达到下界，当且仅当集合内至少有一个点达到下界。Lean 的自然数除法给出向下取整。",
+      "correspondence": "译文把 d₂ 对应为到其他点的不同距离数。中心的成员条件使距离像恰好多一个值零，所以像基数扣一与译文完全等价。",
+      "definitions": "印刷第 99 页定义单点距离数，第 100 页以 j ≠ i 枚举距离。冻结目标用欧氏度量的像集基数扣掉自身的零距，得到同一计数。",
+      "hypotheses": "原刊第 99 页从互异点开始，第 101 页要求三点不共线。冻结稿双语列出非空有限点集和互异三点条件，Lean 逐项表达。",
+      "reviewer": "site-review-mauVGHK9Kr_i2xP7O8pQLMgZcXtOSjY6QUrnR8MKLyo",
+      "scope": "对应 E1082 第二问的正向全称命题。式（6）前的全体点对下界属于第一问，第 100 页和 E982 的凸多边形顶点条件界定另一范围。",
+      "source_statement": "原刊第 1 节印刷第 101 页式（6）断言，在无三点共线的平面点集中，原集各点的单点距离数之最大值至少为 ⌊n/2⌋。"
+    },
+    "dependencies": "冻结目标只导入 Mathlib。有限像、欧氏距离、共线、自然数除法和减法支撑对应。后续否证依赖锁定提交中的八点构造、无共线三点及距离计数引理。",
+    "domains": "A 在二维实欧氏空间的有限集合中取值，基数为正自然数。中心及三点条件中的变量均取自 A，距离为非负实数，计数为自然数。",
+    "nonvacuity": "三角形满足三点条件。Harborth 的八点集也满足全部前提，而每个中心只有三种正距离，说明存在量词和下界可以在符合前提的集合上被否证。",
+    "preparer": "site-publication-a6e007bbe60f1dff219dcfc0aaba7b3c77261924",
+    "reviewer": "site-review-mauVGHK9Kr_i2xP7O8pQLMgZcXtOSjY6QUrnR8MKLyo",
+    "source_sha256": "04e5cb269f29259812444cdd60456b507c53f25d78a4faaaa10827a78e1a4165",
+    "target_digest": "bcf68b0d3e93e3c57b398dbd49370be974fbb576f9f34a7c8f4349dc0e9a0c27"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Endre Szemerédi"
+    ],
+    "locator": "Section 1, printed p. 101, the stronger assertion in equation (6). The pinned distance count is defined on printed p. 99.",
+    "path": "README.md",
+    "prior_credit": "Szemerédi proposed the bound and proved a weaker one-third bound, recorded by Erdős. The eight-point counterexample is credited to Heiko Harborth in the literature. The Formal Conjectures Authors give a complete Lean disproof.",
+    "revision": "a6e007bbe60f1dff219dcfc0aaba7b3c77261924",
+    "sha256": "04e5cb269f29259812444cdd60456b507c53f25d78a4faaaa10827a78e1a4165"
+  },
+  "source_digest": "04e5cb269f29259812444cdd60456b507c53f25d78a4faaaa10827a78e1a4165",
+  "sources": {
+    "README.md": {
+      "sha256": "04e5cb269f29259812444cdd60456b507c53f25d78a4faaaa10827a78e1a4165"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Plane := EuclideanSpace ℝ (Fin 2)\n  ∀ A : Finset Plane, A.Nonempty →\n    (∀ x ∈ A, ∀ y ∈ A, ∀ z ∈ A,\n      x ≠ y → y ≠ z → x ≠ z → ¬ Collinear ℝ ({x, y, z} : Set Plane)) →\n    ∃ a ∈ A, A.card / 2 ≤ (A.image fun x => dist x a).card - 1\n",
+    "state": "preparing",
+    "target_digest": "bcf68b0d3e93e3c57b398dbd49370be974fbb576f9f34a7c8f4349dc0e9a0c27"
+  },
+  "target_id": "proposition"
+}
