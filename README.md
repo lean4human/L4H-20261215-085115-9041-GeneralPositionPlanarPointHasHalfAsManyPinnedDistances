@@ -1,3 +1,19 @@
+# Szemerédi’s conjecture on distinct distances from one point in general position
+
+## Original statement
+
+For $a\in A$ let $D_A(a)=|\{\|x-a\|_2:x\in A,\ x\ne a\}|$. Must there be some $a\in A$ for which $D_A(a)\ge \lfloor n/2\rfloor$?
+
+## Source or original work
+
+Endre Szemerédi’s stronger conjecture, recorded by Paul Erdős in 1975, page 101, equation (6).
+
+## Definitions and assumptions
+
+$A$ is a finite set of distinct points in the Euclidean plane $\mathbb{R}^2$. No three distinct points of $A$ lie on one line. Write $n=|A|$. Assume $n\ge 1$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
